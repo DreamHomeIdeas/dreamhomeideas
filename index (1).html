@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Home Ideas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:     #faf8f4;
+      --sand:      #f0ebe0;
+      --warm:      #e8ddd0;
+      --tan:       #c9b99a;
+      --bark:      #8b6f52;
+      --espresso:  #3d2b1f;
+      --text:      #4a3728;
+      --muted:     #9a8475;
+      --white:     #ffffff;
+      --accent:    #b5896e;
+      --radius:    14px;
+      --shadow:    0 4px 24px rgba(61,43,31,.08);
+      --shadow-lg: 0 12px 48px rgba(61,43,31,.13);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,248,244,.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--warm);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600;
+      letter-spacing: .02em; color: var(--espresso);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+    }
+    .nav-links a {
+      font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--bark); }
+    @media (max-width: 540px) { .nav-links { display: none; } }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      overflow: hidden;
+    }
+
+    /* full-bleed photo */
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80&auto=format&fit=crop');
+      background-size: cover; background-position: center 40%;
+    }
+    /* warm cream overlay so text stays readable */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(250,248,244,.82) 0%,
+        rgba(240,232,218,.70) 50%,
+        rgba(61,43,31,.18) 100%
+      );
+    }
+
+    /* layered background — keep as subtle tint on top of photo */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 25%, rgba(181,137,110,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 75%, rgba(201,185,154,.12) 0%, transparent 55%);
+      z-index: 1;
+    }
+    /* subtle grain texture */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+      background-size: 180px;
+      opacity: .6; z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp .7s .1s ease forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 300; line-height: 1.08;
+      letter-spacing: -.01em;
+      color: var(--espresso);
+      opacity: 0; animation: fadeUp .8s .25s ease forwards;
+    }
+    .hero h1 em {
+      font-style: italic; font-weight: 300;
+      color: var(--bark);
+    }
+
+    .hero-desc {
+      margin-top: 24px;
+      font-size: 1.05rem; font-weight: 300;
+      color: var(--muted); max-width: 480px; margin-inline: auto;
+      opacity: 0; animation: fadeUp .8s .45s ease forwards;
+    }
+
+    .hero-cta {
+      margin-top: 40px;
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      opacity: 0; animation: fadeUp .8s .6s ease forwards;
+    }
+
+    /* ── BUTTONS ─────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Jost', sans-serif;
+      font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase; text-decoration: none;
+      cursor: pointer; border: none;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--espresso); color: var(--cream);
+      box-shadow: 0 4px 20px rgba(61,43,31,.25);
+    }
+    .btn-primary:hover { background: var(--bark); box-shadow: var(--shadow-lg); }
+    .btn-outline {
+      background: transparent; color: var(--bark);
+      border: 1.5px solid var(--tan);
+    }
+    .btn-outline:hover { background: var(--sand); border-color: var(--bark); }
+
+    /* affiliate shop button on cards */
+    .btn-shop {
+      background: var(--white); color: var(--bark);
+      border: 1.5px solid var(--warm);
+      padding: 10px 20px; font-size: .78rem;
+      box-shadow: 0 2px 10px rgba(61,43,31,.07);
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-shop:hover {
+      background: var(--espresso); color: var(--cream);
+      border-color: var(--espresso);
+    }
+    .btn-shop svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── SECTION SHELL ───────────────────────────────── */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1060px; margin-inline: auto; }
+
+    .section-label {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--espresso); margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: .97rem; color: var(--muted);
+      max-width: 500px; font-weight: 300;
+    }
+    .section-header { margin-bottom: 44px; }
+
+    /* ── CATEGORIES STRIP ────────────────────────────── */
+    .categories {
+      background: var(--sand);
+      border-top: 1px solid var(--warm);
+      border-bottom: 1px solid var(--warm);
+      padding: 36px 24px;
+    }
+    .category-row {
+      max-width: 1060px; margin-inline: auto;
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .category-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--text);
+      padding: 10px 22px; border-radius: 50px;
+      font-size: .82rem; font-weight: 400; letter-spacing: .04em;
+      border: 1px solid var(--warm);
+      cursor: pointer; text-decoration: none;
+      transition: background .2s, border-color .2s, transform .18s;
+    }
+    .category-pill:hover {
+      background: var(--espresso); color: var(--cream);
+      border-color: var(--espresso); transform: translateY(-2px);
+    }
+    .category-pill span { font-size: 1.05rem; }
+
+    /* ── PRODUCT CARDS ───────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--warm);
+      transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+    .card-img {
+      width: 100%; aspect-ratio: 4/3;
+      display: block; overflow: hidden;
+      background: var(--sand);
+      position: relative;
+    }
+    .card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block;
+      transition: transform .45s ease;
+    }
+    .card:hover .card-img img { transform: scale(1.04); }
+
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+    .card-tag {
+      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; line-height: 1.3;
+      color: var(--espresso);
+    }
+    .card-desc {
+      font-size: .88rem; color: var(--muted); flex: 1;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 6px; padding-top: 14px;
+      border-top: 1px solid var(--sand);
+    }
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600; color: var(--bark);
+    }
+    .card-rating { font-size: .82rem; color: var(--tan); letter-spacing: .04em; }
+    .card-cta { margin-top: 6px; }
+
+    /* ── TIPS SECTION ────────────────────────────────── */
+    .tips-section { background: var(--sand); }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .tip-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid var(--warm);
+      box-shadow: var(--shadow);
+      transition: transform .2s;
+    }
+    .tip-card:hover { transform: translateY(-3px); }
+    .tip-icon {
+      font-size: 1.8rem; margin-bottom: 14px;
+      display: block;
+    }
+    .tip-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--espresso); margin-bottom: 8px;
+    }
+    .tip-text { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── NEWSLETTER BAND ─────────────────────────────── */
+    .newsletter {
+      background: var(--espresso);
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .newsletter h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 300; color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .newsletter p {
+      font-size: .95rem; color: var(--tan); margin-bottom: 32px;
+    }
+    .newsletter-form {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      max-width: 440px; margin-inline: auto;
+    }
+    .newsletter-form input {
+      flex: 1; min-width: 200px;
+      padding: 13px 20px;
+      border-radius: 50px; border: 1px solid rgba(201,185,154,.3);
+      background: rgba(255,255,255,.07);
+      color: var(--cream); font-family: 'Jost', sans-serif;
+      font-size: .9rem; outline: none;
+      transition: border-color .2s;
+    }
+    .newsletter-form input::placeholder { color: var(--muted); }
+    .newsletter-form input:focus { border-color: var(--tan); }
+    .newsletter-form .btn-primary {
+      background: var(--accent); color: var(--white);
+      box-shadow: none; white-space: nowrap;
+    }
+    .newsletter-form .btn-primary:hover { background: var(--tan); }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #2a1c12;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem; line-height: 1.9;
+    }
+    footer a { color: var(--tan); text-decoration: none; }
+    footer a:hover { color: var(--cream); }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400;
+      color: var(--cream); display: block; margin-bottom: 8px;
+    }
+    .footer-links {
+      display: flex; gap: 20px; justify-content: center;
+      flex-wrap: wrap; margin: 16px 0;
+    }
+    .footer-disclaimer {
+      margin-top: 16px; font-size: .76rem;
+      color: rgba(154,132,117,.6); max-width: 560px; margin-inline: auto;
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position:  200% 0; }
+    }
+
+    /* scroll-reveal utility */
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE TWEAKS ───────────────────────────── */
+    @media (max-width: 600px) {
+      section { padding: 60px 20px; }
+      .hero { min-height: 85vh; padding: 60px 20px 48px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .tips-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────── -->
+  <nav>
+    <a href="#" class="nav-logo">Dream Home Ideas</a>
+    <ul class="nav-links">
+      <li><a href="#ideas">Ideas</a></li>
+      <li><a href="#tips">Tips</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Home · Kitchen · Organisation</span>
+      <h1>Dream Home<br /><em>Ideas</em></h1>
+      <p class="hero-desc">
+        Curated inspiration and carefully chosen products to help you create a home
+        that feels calm, beautiful, and wonderfully organised.
+      </p>
+      <div class="hero-cta">
+        <a href="#ideas" class="btn btn-primary">
+          Browse Ideas
+        </a>
+        <a href="#tips" class="btn btn-outline">
+          Organisation Tips
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORY PILLS ────────────────────────────────── -->
+  <div class="categories">
+    <div class="category-row">
+      <a href="#" class="category-pill"><span>🛋️</span> Living Room</a>
+      <a href="#" class="category-pill"><span>🍳</span> Kitchen</a>
+      <a href="#" class="category-pill"><span>🛏️</span> Bedroom</a>
+      <a href="#" class="category-pill"><span>🪴</span> Home Decor</a>
+      <a href="#" class="category-pill"><span>📦</span> Storage</a>
+      <a href="#" class="category-pill"><span>✨</span> Cleaning</a>
+    </div>
+  </div>
+
+  <!-- ── POPULAR IDEAS ─────────────────────────────────── -->
+  <section id="ideas">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label">Editor's Picks</p>
+        <h2 class="section-title">Popular Ideas</h2>
+        <p class="section-sub">Hand-picked products and ideas we love for making your home a little more wonderful.</p>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- Card 1 -->
+        <div class="card reveal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80&auto=format&fit=crop" alt="Minimalist shelf with plants and decor" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Home Decor</span>
+            <h3 class="card-title">Minimalist Shelf Display Set</h3>
+            <p class="card-desc">Create a curated shelf aesthetic with neutral tones, trailing plants, and architectural objects.</p>
+            <div class="card-footer">
+              <span class="card-price">From £24</span>
+              <span class="card-rating">★★★★★ 4.8</span>
+            </div>
+            <div class="card-cta">
+              <a href="#" class="btn btn-shop">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Shop on Amazon
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card reveal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=600&q=80&auto=format&fit=crop" alt="Bamboo drawer organiser" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Storage & Organisation</span>
+            <h3 class="card-title">Bamboo Drawer Organiser Set</h3>
+            <p class="card-desc">Bring order to your drawers with eco-friendly bamboo dividers that look as good as they function.</p>
+            <div class="card-footer">
+              <span class="card-price">From £18</span>
+              <span class="card-rating">★★★★★ 4.9</span>
+            </div>
+            <div class="card-cta">
+              <a href="#" class="btn btn-shop">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Shop on Amazon
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card reveal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=600&q=80&auto=format&fit=crop" alt="Ceramic kitchen canisters" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Kitchen</span>
+            <h3 class="card-title">Ceramic Canister Collection</h3>
+            <p class="card-desc">Matte stoneware canisters in warm earth tones that keep your pantry looking effortlessly elegant.</p>
+            <div class="card-footer">
+              <span class="card-price">From £35</span>
+              <span class="card-rating">★★★★☆ 4.7</span>
+            </div>
+            <div class="card-cta">
+              <a href="#" class="btn btn-shop">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Shop on Amazon
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card reveal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80&auto=format&fit=crop" alt="Linen bedding in natural tones" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Bedroom</span>
+            <h3 class="card-title">Linen Bedding Bundle</h3>
+            <p class="card-desc">100% washed linen duvet cover and pillowcases in sage, oat, and blush — hotel softness at home.</p>
+            <div class="card-footer">
+              <span class="card-price">From £55</span>
+              <span class="card-rating">★★★★★ 4.9</span>
+            </div>
+            <div class="card-cta">
+              <a href="#" class="btn btn-shop">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Shop on Amazon
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card reveal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600&q=80&auto=format&fit=crop" alt="Glass refillable cleaning bottles" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Cleaning</span>
+            <h3 class="card-title">Refillable Cleaning Kit</h3>
+            <p class="card-desc">Stylish glass bottles with eco refill pods. Ditch the plastic clutter and keep surfaces sparkling.</p>
+            <div class="card-footer">
+              <span class="card-price">From £22</span>
+              <span class="card-rating">★★★★★ 4.8</span>
+            </div>
+            <div class="card-cta">
+              <a href="#" class="btn btn-shop">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Shop on Amazon
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card reveal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80&auto=format&fit=crop" alt="Woven seagrass storage baskets" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Living Room</span>
+            <h3 class="card-title">Woven Storage Baskets</h3>
+            <p class="card-desc">Seagrass baskets that bring natural texture to any room while hiding away blankets, toys, and clutter.</p>
+            <div class="card-footer">
+              <span class="card-price">From £28</span>
+              <span class="card-rating">★★★★☆ 4.6</span>
+            </div>
+            <div class="card-cta">
+              <a href="#" class="btn btn-shop">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Shop on Amazon
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cards-grid -->
+    </div>
+  </section>
+
+  <!-- ── TIPS SECTION ──────────────────────────────────── -->
+  <section id="tips" class="tips-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label">Free Advice</p>
+        <h2 class="section-title">Organisation Tips</h2>
+        <p class="section-sub">Simple ideas that make a big difference to how your home feels, day to day.</p>
+      </div>
+      <div class="tips-grid">
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🗂️</span>
+          <h3 class="tip-title">One Room at a Time</h3>
+          <p class="tip-text">Tackle your home in zones to avoid overwhelm. Spend one weekend per room and you'll see transformative results within a month.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🧺</span>
+          <h3 class="tip-title">The Basket Method</h3>
+          <p class="tip-text">Keep a "roaming basket" in each room. Items that don't belong get dropped in and returned at the end of the day — no clutter pileup.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🏷️</span>
+          <h3 class="tip-title">Label Everything</h3>
+          <p class="tip-text">A label maker is one of the best investments for an organised home. Clear labels mean everyone knows where things live — and return them there.</p>
+        </div>
+
+        <div class="tip-card reveal">
+          <span class="tip-icon">🌿</span>
+          <h3 class="tip-title">Less is More</h3>
+          <p class="tip-text">Before buying anything new, remove something old. A one-in-one-out rule keeps your home feeling spacious and intentional.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ────────────────────────────────────── -->
+  <section id="newsletter" class="newsletter">
+    <h2>New ideas, every week.</h2>
+    <p>Join our newsletter for fresh home inspiration and exclusive picks.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Your email address" />
+      <button class="btn btn-primary">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────── -->
+  <footer>
+    <span class="footer-logo">Dream Home Ideas</span>
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Affiliate Disclosure</a>
+      <a href="#">Contact</a>
+    </div>
+    <p class="footer-disclaimer">
+      Dream Home Ideas is a participant in the Amazon Associates Programme, an affiliate
+      advertising programme designed to provide a means for sites to earn advertising fees
+      by advertising and linking to Amazon.co.uk. As an Amazon Associate we earn from
+      qualifying purchases.
+    </p>
+    <p style="margin-top:16px;">© 2026 Dream Home Ideas · All rights reserved.</p>
+  </footer>
+
+  <!-- ── SCROLL REVEAL SCRIPT ──────────────────────────── -->
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    reveals.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 80}ms`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
